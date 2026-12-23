@@ -43,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
     },
   ];
 
-  String _backendUrl = 'https://equal-ai-plus-api.onrender.com';
+  String _backendUrl = 'https://i-m-your-assistant.onrender.com';
   String _selectedCompanion = 'EQUAL AI+';
   bool _isLoading = false;
 
@@ -75,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
               'language': 'hinglish',
             }),
           )
-          .timeout(const Duration(seconds: 25));
+          .timeout(const Duration(seconds: 60));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -98,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _messages.add({
           'role': 'assistant',
           'content':
-              'Backend abhi connect nahi hua hai. Upar settings icon se apna Render URL set karein.',
+              'Backend abhi connect nahi hua hai. Upar settings icon se apna Render URL check karein.',
         });
       });
     } finally {
@@ -118,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
           controller: urlController,
           decoration: const InputDecoration(
             labelText: 'Render API URL',
-            hintText: 'https://your-app.onrender.com',
+            hintText: 'https://i-m-your-assistant.onrender.com',
           ),
         ),
         actions: [
@@ -129,7 +129,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ElevatedButton(
             onPressed: () {
               setState(() {
-                _backendUrl = urlController.text.trim().replaceAll(RegExp(r'/$'), '');
+                _backendUrl =
+                    urlController.text.trim().replaceAll(RegExp(r'/$'), '');
               });
               Navigator.pop(ctx);
             },
@@ -147,7 +148,8 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('EQUAL AI+', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('EQUAL AI+',
+                style: TextStyle(fontWeight: FontWeight.bold)),
             Text(
               _selectedCompanion,
               style: const TextStyle(fontSize: 12, color: Colors.white70),
@@ -180,10 +182,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 final msg = _messages[i];
                 final isUser = msg['role'] == 'user';
                 return Align(
-                  alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+                  alignment:
+                      isUser ? Alignment.centerRight : Alignment.centerLeft,
                   child: Container(
                     margin: const EdgeInsets.symmetric(vertical: 6),
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 10),
                     constraints: BoxConstraints(
                       maxWidth: MediaQuery.of(context).size.width * 0.8,
                     ),
