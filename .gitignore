@@ -1,0 +1,18 @@
+# Environment & Secrets (NEVER commit these)
+.env
+*.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Flutter
+apps/mobile_flutter/build/
+apps/mobile_flutter/.dart_tool/
+
+# Docker & OS
+.DS_Store
+Thumbs.db
